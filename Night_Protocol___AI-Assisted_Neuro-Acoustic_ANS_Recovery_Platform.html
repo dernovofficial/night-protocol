@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night Protocol — AI-Assisted Neuro-Acoustic ANS Recovery Platform</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#07090f',
+            panel: '#0f1420',
+            cyanaccent: '#22d3ee',
+            indigoaccent: '#818cf8',
+            amberwarn: '#f59e0b',
+            crimsonstop: '#ef4444',
+            emeraldok: '#10b981',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Clinical Dark Aesthetic */
+    body {
+      background-color: #07090f;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Neuro-Grid Background */
+    .bg-neuro-grid {
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(129, 140, 248, 0.13), transparent 40%),
+        radial-gradient(circle at 84% 16%, rgba(34, 211, 238, 0.11), transparent 36%),
+        linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Glassmorphism Clinical Cards */
+    .glass-card {
+      background: rgba(15, 20, 32, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 211, 238, 0.28);
+      box-shadow: 0 0 30px rgba(34, 211, 238, 0.06);
+    }
+
+    /* Pulsing Status Dot */
+    @keyframes pulseCyan {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7); }
+      50% { box-shadow: 0 0 0 7px rgba(34, 211, 238, 0); }
+    }
+    .pulse-cyan {
+      animation: pulseCyan 2.2s infinite;
+    }
+
+    /* Pain Slider Styling */
+    input[type="range"].pain-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #22d3ee 40%, #f59e0b 72%, #ef4444 100%);
+      outline: none;
+    }
+    input[type="range"].pain-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 3px solid #22d3ee;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+    }
+
+    /* Volume Slider with Highlighted 15-30% Optimal Zone */
+    input[type="range"].vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.14) 15%,
+        rgba(16, 185, 129, 0.75) 15%,
+        rgba(34, 211, 238, 0.85) 30%,
+        rgba(255, 255, 255, 0.14) 30%,
+        rgba(255, 255, 255, 0.14) 100%
+      );
+      outline: none;
+    }
+    input[type="range"].vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 3px solid #22d3ee;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+    }
+
+    /* Custom Toggle Switch */
+    .toggle-track {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .toggle-thumb {
+      transition: transform 0.2s ease;
+    }
+    input:checked + .toggle-track {
+      background-color: rgba(34, 211, 238, 0.25);
+      border-color: #22d3ee;
+    }
+    input:checked + .toggle-track .toggle-thumb {
+      transform: translateX(20px);
+      background-color: #22d3ee;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- ==================== STICKY TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-obsidian/85 border-b border-white/[0.08]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyanaccent pulse-cyan"></span>
+        <span class="font-mono font-semibold tracking-widest text-sm sm:text-base text-white">NIGHT PROTOCOL</span>
+        <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono bg-indigoaccent/15 text-indigoaccent border border-indigoaccent/30">
+          v3.2 MVP
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+        <a href="#architecture" class="hover:text-cyanaccent transition-colors">Architecture</a>
+        <a href="#triage" class="hover:text-cyanaccent transition-colors">Triage Engine</a>
+        <a href="#acoustic-lab" class="hover:text-cyanaccent transition-colors">Acoustic Lab</a>
+        <a href="#cohort" class="hover:text-cyanaccent transition-colors">Cohort Data</a>
+        <a href="#roadmap" class="hover:text-cyanaccent transition-colors">xAI Roadmap</a>
+      </nav>
+
+      <a href="#triage" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-cyanaccent/15 hover:bg-cyanaccent/25 text-cyanaccent border border-cyanaccent/40 transition-all">
+        Launch Triage
+      </a>
+    </div>
+  </header>
+
+  <main class="bg-neuro-grid">
+
+    <!-- ==================== SECTION 1: HERO ==================== -->
+    <section class="pt-16 pb-16 sm:pt-24 sm:pb-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-panel border border-cyanaccent/30 text-cyanaccent font-mono text-[11px] sm:text-xs tracking-wider mb-7">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyanaccent"></span>
+          v3.2 MVP • xAI Grok for Builders Candidate
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
+          Bypassing Cortical Hypercontrol for
+          <span class="block mt-1 bg-gradient-to-r from-cyanaccent via-indigoaccent to-emeraldok bg-clip-text text-transparent">
+            Autonomic Recovery &amp; Neuroplasticity
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed">
+          A sleep-based neuro-acoustic protocol originally developed for post-stroke motor rehabilitation, now tracking longitudinal Point A &rarr; Point B recovery across migraines, chronic myofascial pain, tinnitus, and autonomic overload.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="#triage" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-cyan-500 to-indigo-500 text-slate-950 hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all">
+            Launch Point A Triage
+          </a>
+          <a href="#acoustic-lab" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-panel border border-white/15 hover:border-cyanaccent/50 text-slate-100 transition-all">
+            Test Acoustic Engine
+          </a>
+        </div>
+
+        <!-- Quick Metrics Strip -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-[11px] text-cyanaccent uppercase tracking-wider">Clinical Foundation</div>
+            <div class="text-base sm:text-lg font-semibold text-white mt-1">10+ Yrs Clinical Practice</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-[11px] text-indigoaccent uppercase tracking-wider">Mechanism</div>
+            <div class="text-base sm:text-lg font-semibold text-white mt-1">3-Pillar Neuroplasticity Core</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-[11px] text-emeraldok uppercase tracking-wider">Safety First</div>
+            <div class="text-base sm:text-lg font-semibold text-white mt-1">Strict Medical Guardrails</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5">
+            <div class="font-mono text-[11px] text-amberwarn uppercase tracking-wider">Browser Engine</div>
+            <div class="text-base sm:text-lg font-semibold text-white mt-1">Real-Time Web Audio Synth</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: NEUROPLASTICITY & POST-TRAUMA ARCHITECTURE ==================== -->
+    <section id="architecture" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-indigoaccent">Core Methodology</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Neuroplasticity &amp; Post-Trauma Architecture</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Engineered to disarm defensive neuromuscular bracing and restore clean neural signaling without cognitive overload or forced motor tension.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pillar 1 -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-cyanaccent/15 text-cyanaccent border border-cyanaccent/30 mb-4">
+                01 / Hypnagogic Window (Cortical Bypass)
+              </span>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Operates during sleep onset to disarm prefrontal hypercontrol and shift the ANS into deep parasympathetic recovery without requiring conscious effort or concentration.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/[0.06] font-mono text-[11px] text-slate-400">
+              TARGET: PREFRONTAL DISARMAMENT • DELTA DESCENT
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-indigoaccent/15 text-indigoaccent border border-indigoaccent/30 mb-4">
+                02 / The 1% Rule (Ideomotor Micro-Intent)
+              </span>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Uses sub-threshold phantom motor cues instead of forced tension or rigidity metaphors, preventing protective spasticity in post-stroke and post-trauma recovery.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/[0.06] font-mono text-[11px] text-slate-400">
+              TARGET: ZERO-SPASTICITY CONDUCTIVITY
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-emeraldok/15 text-emeraldok border border-emeraldok/30 mb-4">
+                03 / Cross-Education (Mirror Echo)
+              </span>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Leverages bilateral neural mapping to transfer healthy motor or vascular relaxation templates from the unaffected side to the impaired or symptomatic side (post-stroke &amp; unilateral migraines).
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/[0.06] font-mono text-[11px] text-slate-400">
+              TARGET: BILATERAL TEMPLATE TRANSFER
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: INTERACTIVE POINT A SCREENING & TRIAGE ENGINE ==================== -->
+    <section id="triage" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanaccent">Interactive Clinical Guardrails</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Point A Screening &amp; Clinical Safety Triage Engine</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Real-time intake parser that enforces strict medical red-flag stops, separates supportive adjunct use from curative claims, and outputs an xAI API-ready JSON payload.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- LEFT COLUMN: INTERACTIVE FORM -->
+          <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-7 space-y-6">
+            <!-- Primary Focus Pills -->
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-3">
+                1. Primary Focus
+              </label>
+              <div id="focusPills" class="flex flex-wrap gap-2">
+                <button type="button" data-focus="Migraine / Headache" class="focus-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-cyanaccent bg-cyanaccent/15 text-cyanaccent transition-all">
+                  Migraine / Headache
+                </button>
+                <button type="button" data-focus="Chronic Myofascial / Joint Pain" class="focus-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian/70 text-slate-300 hover:border-white/25 transition-all">
+                  Chronic Myofascial / Joint Pain
+                </button>
+                <button type="button" data-focus="Tinnitus / Sensory Overload" class="focus-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian/70 text-slate-300 hover:border-white/25 transition-all">
+                  Tinnitus / Sensory Overload
+                </button>
+                <button type="button" data-focus="Post-Stroke / Post-Trauma Rehab" class="focus-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian/70 text-slate-300 hover:border-white/25 transition-all">
+                  Post-Stroke / Post-Trauma Rehab
+                </button>
+                <button type="button" data-focus="Autonomic / Sleep Dysregulation" class="focus-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian/70 text-slate-300 hover:border-white/25 transition-all">
+                  Autonomic / Sleep Dysregulation
+                </button>
+              </div>
+            </div>
+
+            <!-- Baseline Discomfort Slider -->
+            <div class="pt-4 border-t border-white/[0.07]">
+              <div class="flex items-center justify-between mb-3">
+                <label for="painSlider" class="font-mono text-xs uppercase tracking-wider text-slate-300">
+                  2. Baseline Discomfort / Pain (Point A)
+                </label>
+                <span id="painBadge" class="font-mono text-sm font-semibold px-2.5 py-0.5 rounded-md bg-cyanaccent/15 text-cyanaccent border border-cyanaccent/35">
+                  7 / 10
+                </span>
+              </div>
+              <input id="painSlider" type="range" min="1" max="10" value="7" class="pain-slider" />
+              <div class="flex justify-between font-mono text-[11px] text-slate-500 mt-1.5">
+                <span>1 • Mild</span>
+                <span>5 • Moderate</span>
+                <span>10 • Severe</span>
+              </div>
+            </div>
+
+            <!-- Sensory Profile Selector -->
+            <div class="pt-4 border-t border-white/[0.07]">
+              <label for="sensorySelect" class="block font-mono text-xs uppercase tracking-wider text-slate-300 mb-2.5">
+                3. Sensory Profile
+              </label>
+              <select id="sensorySelect" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-sm text-slate-100 focus:outline-none focus:border-cyanaccent transition-colors">
+                <option value="Standard">Standard</option>
+                <option value="High Sound Sensitivity (Phonophobia / Migraine)" selected>High Sound Sensitivity (Phonophobia / Migraine)</option>
+                <option value="Anxiety-Prone / Hypervigilant">Anxiety-Prone / Hypervigilant</option>
+              </select>
+            </div>
+
+            <!-- Clinical Guardrails & Red-Flag Checkboxes -->
+            <div class="pt-4 border-t border-white/[0.07]">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-300 mb-3">
+                4. Clinical Guardrails &amp; Red-Flag Check
+              </div>
+              <div class="space-y-3">
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-obsidian/60 border border-white/[0.07] hover:border-crimsonstop/40 cursor-pointer transition-colors">
+                  <input id="chkAcuteNeuro" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-white/25 bg-obsidian accent-red-500 shrink-0" />
+                  <span class="text-xs sm:text-sm text-slate-300 leading-snug">
+                    Acute neurological symptoms (sudden unilateral limb weakness, facial numbness, speech changes)
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-obsidian/60 border border-white/[0.07] hover:border-amberwarn/40 cursor-pointer transition-colors">
+                  <input id="chkAnatomical" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-white/25 bg-obsidian accent-amber-500 shrink-0" />
+                  <span class="text-xs sm:text-sm text-slate-300 leading-snug">
+                    Hard anatomical/vascular compression or surgical indication (e.g., May-Thurner / Nutcracker syndrome, structural stenosis)
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-obsidian/60 border border-white/[0.07] hover:border-amberwarn/40 cursor-pointer transition-colors">
+                  <input id="chkPregnancy" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-white/25 bg-obsidian accent-amber-500 shrink-0" />
+                  <span class="text-xs sm:text-sm text-slate-300 leading-snug">
+                    First trimester of pregnancy
+                  </span>
+                </label>
+
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-obsidian/60 border border-white/[0.07] hover:border-indigoaccent/40 cursor-pointer transition-colors">
+                  <input id="chkPharma" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-white/25 bg-obsidian accent-indigo-400 shrink-0" />
+                  <span class="text-xs sm:text-sm text-slate-300 leading-snug">
+                    Started new heavy preventive pharmacotherapy within last 3 months (e.g., CGRP/monoclonal antibodies, Botox, new antidepressants)
+                  </span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: LIVE DYNAMIC TRIAGE OUTPUT CARD -->
+          <div class="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <!-- Status Banner -->
+            <div id="statusBanner" class="rounded-xl p-4 border border-emeraldok/40 bg-emeraldok/10">
+              <div class="flex items-center gap-2.5">
+                <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-emeraldok shrink-0"></span>
+                <span id="statusTitle" class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-emeraldok">
+                  CLEARED FOR NIGHT PROTOCOL
+                </span>
+              </div>
+              <p id="statusDesc" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                No acute red flags detected. Cleared for autonomous nocturnal ANS down-regulation and longitudinal Point A &rarr; Point B tracking.
+              </p>
+            </div>
+
+            <!-- Pharmacological Confounder Info Badge -->
+            <div id="pharmaBadge" class="hidden rounded-xl px-4 py-3 border border-indigoaccent/40 bg-indigoaccent/10 text-xs text-indigo-200 leading-relaxed">
+              <span class="font-mono font-semibold text-indigoaccent">COHORT NOTE:</span>
+              Safe to use, flagged as pharmacological confounder for clean baseline statistics.
+            </div>
+
+            <!-- Acoustic & Tracking Recommendations -->
+            <div id="recommendationsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="rounded-xl bg-obsidian/80 border border-white/[0.07] p-4">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Recommended Acoustic Profile</div>
+                <div id="recAcoustic" class="text-sm font-semibold text-cyanaccent mt-1">v3.2 Minimal-Volume Rain</div>
+                <div id="recVolumeRule" class="text-xs text-slate-400 mt-1.5">Threshold minimum — audible, never intrusive</div>
+              </div>
+
+              <div class="rounded-xl bg-obsidian/80 border border-white/[0.07] p-4">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Tracking Cadence</div>
+                <div id="recCadence" class="text-sm font-semibold text-white mt-1">Day 3–4 autonomic check-in &rarr; Weekly Point B longitudinal log</div>
+              </div>
+            </div>
+
+            <!-- Structured Intake Payload (xAI API Ready) -->
+            <div class="rounded-xl bg-obsidian border border-white/[0.08] overflow-hidden">
+              <button type="button" id="toggleJsonBtn" class="w-full px-4 py-3 flex items-center justify-between text-left bg-white/[0.02] hover:bg-white/[0.04] transition-colors">
+                <span class="font-mono text-xs font-medium text-cyanaccent">
+                  Structured Intake Payload (xAI API Ready)
+                </span>
+                <span id="jsonChevron" class="font-mono text-xs text-slate-400">HIDE</span>
+              </button>
+              <pre id="jsonPayload" class="p-4 text-[11px] sm:text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed border-t border-white/[0.06]"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: REAL-TIME WEB AUDIO API ACOUSTIC LAB ==================== -->
+    <section id="acoustic-lab" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyanaccent">100% Offline Browser Synthesis</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Real-Time Web Audio API Acoustic Lab</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Procedurally synthesized neuro-acoustic masking buffers with real-time waveform telemetry and optional 0.1 Hz vagal pacing modulation.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <!-- Soundscape Selector & Status -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" data-sound="rain" class="sound-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-cyanaccent bg-cyanaccent/15 text-cyanaccent transition-all">
+                Rain (Anxiety / Migraine Safe)
+              </button>
+              <button type="button" data-sound="brown" class="sound-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian text-slate-300 hover:border-white/25 transition-all">
+                Brown Noise (Vagal Grounding)
+              </button>
+              <button type="button" data-sound="ocean" class="sound-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian text-slate-300 hover:border-white/25 transition-all">
+                Ocean Surf (Deep Delta)
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 font-mono text-xs text-slate-400">
+              <span id="audioDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+              <span id="audioSpecLabel">IDLE • BPF 950Hz Organic Rain</span>
+            </div>
+          </div>
+
+          <!-- Live HTML5 Canvas Waveform Visualizer -->
+          <div class="rounded-xl bg-obsidian border border-white/[0.08] p-3">
+            <canvas id="waveCanvas" class="w-full h-36 sm:h-44 block rounded-lg"></canvas>
+          </div>
+
+          <!-- Controls Row: Play/Stop, Master Volume, 0.1 Hz Vagal Toggle -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Play / Stop Button -->
+            <div class="lg:col-span-3">
+              <button type="button" id="playStopBtn" class="w-full py-3.5 px-5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-indigo-500 text-slate-950 hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2">
+                <span id="playStopIcon">&#9654;</span>
+                <span id="playStopText">Play Soundscape</span>
+              </button>
+            </div>
+
+            <!-- Master Volume with Optimal Threshold Zone (15-30%) -->
+            <div class="lg:col-span-5">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-xs text-slate-300">Master Volume</span>
+                <div class="flex items-center gap-2">
+                  <span id="zoneIndicator" class="font-mono text-[11px] px-2 py-0.5 rounded bg-emeraldok/15 text-emeraldok border border-emeraldok/30">
+                    Optimal Threshold Zone (15–30%)
+                  </span>
+                  <span id="volReadout" class="font-mono text-xs font-semibold text-cyanaccent w-8 text-right">22%</span>
+                </div>
+              </div>
+              <input id="volSlider" type="range" min="0" max="100" value="22" class="vol-slider" />
+            </div>
+
+            <!-- 0.1 Hz Vagal Pacing Modulation Toggle -->
+            <div class="lg:col-span-4 flex items-center justify-between gap-3 p-3.5 rounded-xl bg-obsidian/70 border border-white/[0.08]">
+              <div>
+                <div class="text-xs sm:text-sm font-medium text-white">0.1 Hz Vagal Pacing Modulation</div>
+                <div class="font-mono text-[11px] text-slate-400">6 breaths/min subtle amplitude envelope</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input id="vagalToggle" type="checkbox" class="sr-only" checked />
+                <div class="toggle-track w-11 h-6 rounded-full bg-slate-800 border border-white/15 p-0.5 flex items-center">
+                  <div class="toggle-thumb w-4 h-4 rounded-full bg-slate-400"></div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: LONGITUDINAL COHORT DATA ==================== -->
+    <section id="cohort" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-emeraldok">Empirical Telemetry</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">Longitudinal Cohort Data (Point A &rarr; Point B)</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Structured outcomes from closed Telegram beta cohorts demonstrating measurable autonomic and somatic shifts.
+          </p>
+        </div>
+
+        <!-- Featured Card: Emilia Migraine Cohort Chart -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8 mb-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="font-mono text-xs text-cyanaccent uppercase tracking-wider">Featured Longitudinal Dataset</span>
+              <h3 class="text-xl font-bold text-white mt-1">Live Migraine Cohort — Weekly Attack Frequency (Case: Emilia)</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                Baseline: 10+ attacks/mo (avg ~2.5–3/wk, up to 16h with aura &amp; vomiting, triptan limit risk)
+              </p>
+            </div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emeraldok/15 border border-emeraldok/35 text-emeraldok font-mono text-xs font-semibold shrink-0">
+              Only 2 attacks across the final 3 weeks
+            </div>
+          </div>
+
+          <!-- Crisp Responsive SVG Chart -->
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 760 250" class="w-full min-w-[540px] h-auto" role="img" aria-label="Weekly migraine attack frequency chart for Case Emilia">
+              <defs>
+                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="45%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+                <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24" />
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Horizontal Grid Lines (0 to 4 attacks) -->
+              <g stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="4 4">
+                <line x1="70" y1="35" x2="720" y2="35" />
+                <line x1="70" y1="75" x2="720" y2="75" />
+                <line x1="70" y1="115" x2="720" y2="115" />
+                <line x1="70" y1="155" x2="720" y2="155" />
+                <line x1="70" y1="195" x2="720" y2="195" stroke-dasharray="none" stroke="rgba(255,255,255,0.16)" />
+              </g>
+
+              <!-- Y-Axis Labels -->
+              <g fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="end">
+                <text x="56" y="39">4</text>
+                <text x="56" y="79">3</text>
+                <text x="56" y="119">2</text>
+                <text x="56" y="159">1</text>
+                <text x="56" y="199">0</text>
+              </g>
+
+              <!-- Area Fill under trajectory (Baseline ~2.8 -> W1 4 -> W2 0 -> W3 1 -> W4 1) -->
+              <path d="M 110 83 L 255 35 L 400 195 L 545 155 L 690 155 L 690 195 L 110 195 Z" fill="url(#areaGrad)" />
+
+              <!-- Trajectory Line -->
+              <path d="M 110 83 L 255 35 L 400 195 L 545 155 L 690 155" fill="none" stroke="url(#lineGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Data Points & Labels -->
+              <!-- Baseline (~2.8/wk) -->
+              <circle cx="110" cy="83" r="6" fill="#07090f" stroke="#f59e0b" stroke-width="3" />
+              <text x="110" y="67" fill="#fcd34d" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">~2.8/wk</text>
+              <text x="110" y="220" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Baseline</text>
+              <text x="110" y="236" fill="#64748b" font-family="Inter, sans-serif" font-size="10" text-anchor="middle">(10+/mo)</text>
+
+              <!-- Week 1 (4) -->
+              <circle cx="255" cy="35" r="6" fill="#07090f" stroke="#22d3ee" stroke-width="3" />
+              <text x="255" y="21" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">4 attacks</text>
+              <text x="255" y="220" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Week 1</text>
+
+              <!-- Week 2 (0) -->
+              <circle cx="400" cy="195" r="6" fill="#07090f" stroke="#10b981" stroke-width="3" />
+              <text x="400" y="180" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">0 attacks</text>
+              <text x="400" y="220" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Week 2</text>
+
+              <!-- Week 3 (1) -->
+              <circle cx="545" cy="155" r="6" fill="#07090f" stroke="#10b981" stroke-width="3" />
+              <text x="545" y="140" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">1 attack</text>
+              <text x="545" y="220" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Week 3</text>
+
+              <!-- Week 4 (1) -->
+              <circle cx="690" cy="155" r="6" fill="#07090f" stroke="#10b981" stroke-width="3" />
+              <text x="690" y="140" fill="#10b981" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle">1 attack</text>
+              <text x="690" y="220" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">Week 4</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 4 Compact Structured Case Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Case 1 -->
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-semibold text-white">Migraine Cohort (Adilya)</h3>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-indigoaccent/15 text-indigoaccent border border-indigoaccent/30">Week 1</span>
+            </div>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-300">
+              <p><span class="font-mono text-[11px] text-slate-400 uppercase">Point A:</span> 2–3 day attacks requiring multiple triptan doses.</p>
+              <p><span class="font-mono text-[11px] text-cyanaccent uppercase">Mechanism:</span> Nocturnal parasympathetic down-regulation lowered baseline ANS hyperexcitability.</p>
+              <p><span class="font-mono text-[11px] text-emeraldok uppercase">Point B:</span> Shortened episode controlled by a single dose.</p>
+            </div>
+          </div>
+
+          <!-- Case 2 -->
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-semibold text-white">Chronic Sacral/Hip Pain (Osteoarthritis &amp; Spondylosis)</h3>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldok/15 text-emeraldok border border-emeraldok/30">1.5 Months</span>
+            </div>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-300">
+              <p><span class="font-mono text-[11px] text-slate-400 uppercase">Point A:</span> Diffuse pain worsening after training; MRI showed hip osteoarthritis &amp; spondylosis.</p>
+              <p><span class="font-mono text-[11px] text-cyanaccent uppercase">Mechanism:</span> 4 nights deep sleep &rarr; Day 5 diffuse pain localized to sciatic guarding as protective bracing released.</p>
+              <p><span class="font-mono text-[11px] text-emeraldok uppercase">Point B:</span> 0/10 pain, progressive gym loading resumed.</p>
+            </div>
+          </div>
+
+          <!-- Case 3 -->
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-semibold text-white">Stress-Induced Neurodermatitis</h3>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldok/15 text-emeraldok border border-emeraldok/30">7 Days</span>
+            </div>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-300">
+              <p><span class="font-mono text-[11px] text-slate-400 uppercase">Point A:</span> 1-year persistent flare unresponsive to standard care.</p>
+              <p><span class="font-mono text-[11px] text-cyanaccent uppercase">Mechanism:</span> Sustained autonomic calming reduced neurogenic skin reactivity.</p>
+              <p><span class="font-mono text-[11px] text-emeraldok uppercase">Point B:</span> Resolved in 7 days alongside measurable autonomic calming.</p>
+            </div>
+          </div>
+
+          <!-- Case 4 -->
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-semibold text-white">Bilateral 3D Tinnitus</h3>
+              <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-cyanaccent/15 text-cyanaccent border border-cyanaccent/30">~50% Drop</span>
+            </div>
+            <div class="text-xs sm:text-sm space-y-2 text-slate-300">
+              <p><span class="font-mono text-[11px] text-slate-400 uppercase">Point A:</span> Diffuse 3D head roar disrupting sleep continuity.</p>
+              <p><span class="font-mono text-[11px] text-cyanaccent uppercase">Mechanism:</span> Cervical and autonomic decompression lowered auditory cortex hypervigilance.</p>
+              <p><span class="font-mono text-[11px] text-emeraldok uppercase">Point B:</span> Compressed into a thin localized tone with ~50% perceived volume reduction.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 6: xAI GROK FOR BUILDERS ROADMAP ==================== -->
+    <section id="roadmap" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-10">
+          <span class="font-mono text-xs uppercase tracking-widest text-indigoaccent">xAI Stack Integration</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-2">xAI Grok for Builders Roadmap</h2>
+          <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+            Turning this single-file clinical MVP into an automated, guardrailed HealthTech platform powered by Grok Build, xAI API, and adaptive voice prototyping.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-cyanaccent/15 border border-cyanaccent/35 flex items-center justify-center font-mono text-xs font-semibold text-cyanaccent mb-4">
+              01
+            </div>
+            <h3 class="text-lg font-semibold text-white">Grok Build</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Scale single-file MVP into a full-stack web platform and Telegram Mini App with automated Point A &rarr; Point B longitudinal dashboards.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-indigoaccent/15 border border-indigoaccent/35 flex items-center justify-center font-mono text-xs font-semibold text-indigoaccent mb-4">
+              02
+            </div>
+            <h3 class="text-lg font-semibold text-white">xAI API Safety &amp; Triage Agent</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Automate clinical intake parsing, organic red-flag detection, and weekly physiological feedback synthesis.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-emeraldok/15 border border-emeraldok/35 flex items-center justify-center font-mono text-xs font-semibold text-emeraldok mb-4">
+              03
+            </div>
+            <h3 class="text-lg font-semibold text-white">Adaptive Voice &amp; Audio Prototyping</h3>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+              Experiment with personalized hypnagogic script generation and adaptive acoustic anchor pacing per somatic profile.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/[0.08] bg-obsidian py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-cyanaccent"></span>
+          <span class="font-mono text-sm font-semibold tracking-wider text-white">NIGHT PROTOCOL</span>
+        </div>
+        <p class="text-sm text-slate-300 mt-2">
+          Built by <strong>Vladimir Dernov</strong> &bull; Clinical Psychologist &amp; Hypnotherapist (10+ yrs)
+        </p>
+      </div>
+
+      <div class="max-w-xl text-xs text-slate-400 leading-relaxed md:text-right">
+        <strong class="text-slate-300">Medical Disclaimer:</strong> Night Protocol is a neuro-acoustic autonomic regulation and wellness tool. It does not diagnose, treat, cure, or replace licensed medical care or surgical intervention.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: TRIAGE ENGINE + WEB AUDIO API ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. INTERACTIVE POINT A TRIAGE ENGINE & LIVE JSON PAYLOAD
+         ====================================================================== */
+      const focusPills = document.querySelectorAll('.focus-pill');
+      const painSlider = document.getElementById('painSlider');
+      const painBadge = document.getElementById('painBadge');
+      const sensorySelect = document.getElementById('sensorySelect');
+
+      const chkAcuteNeuro = document.getElementById('chkAcuteNeuro');
+      const chkAnatomical = document.getElementById('chkAnatomical');
+      const chkPregnancy = document.getElementById('chkPregnancy');
+      const chkPharma = document.getElementById('chkPharma');
+
+      const statusBanner = document.getElementById('statusBanner');
+      const statusDot = document.getElementById('statusDot');
+      const statusTitle = document.getElementById('statusTitle');
+      const statusDesc = document.getElementById('statusDesc');
+      const pharmaBadge = document.getElementById('pharmaBadge');
+      const recAcoustic = document.getElementById('recAcoustic');
+      const recVolumeRule = document.getElementById('recVolumeRule');
+      const recCadence = document.getElementById('recCadence');
+      const jsonPayload = document.getElementById('jsonPayload');
+      const toggleJsonBtn = document.getElementById('toggleJsonBtn');
+      const jsonChevron = document.getElementById('jsonChevron');
+
+      let selectedFocus = 'Migraine / Headache';
+
+      focusPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectedFocus = pill.dataset.focus;
+          focusPills.forEach((p) => {
+            const isActive = p.dataset.focus === selectedFocus;
+            p.className = isActive
+              ? 'focus-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-cyanaccent bg-cyanaccent/15 text-cyanaccent transition-all'
+              : 'focus-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian/70 text-slate-300 hover:border-white/25 transition-all';
+          });
+          updateTriage();
+        });
+      });
+
+      toggleJsonBtn.addEventListener('click', () => {
+        const isHidden = jsonPayload.classList.toggle('hidden');
+        jsonChevron.textContent = isHidden ? 'SHOW' : 'HIDE';
+      });
+
+      function updateTriage() {
+        const painScore = parseInt(painSlider.value, 10);
+        painBadge.textContent = `${painScore} / 10`;
+
+        const sensory = sensorySelect.value;
+        const acuteNeuro = chkAcuteNeuro.checked;
+        const anatomical = chkAnatomical.checked;
+        const pregnancy = chkPregnancy.checked;
+        const pharma = chkPharma.checked;
+
+        let triageStatus = 'CLEARED';
+        let blocked = false;
+
+        // Priority Triage Decision Tree
+        if (acuteNeuro) {
+          triageStatus = 'MEDICAL_CLEARANCE_REQUIRED_BLOCKED';
+          blocked = true;
+          statusBanner.className = 'rounded-xl p-4 border border-crimsonstop/50 bg-crimsonstop/10';
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-crimsonstop shrink-0';
+          statusTitle.className = 'font-mono text-xs sm:text-sm font-semibold tracking-wider text-crimsonstop';
+          statusTitle.textContent = 'MEDICAL CLEARANCE REQUIRED — PROTOCOL BLOCKED';
+          statusDesc.textContent =
+            'Acute focal neurological deficits (unilateral weakness, facial numbness, speech changes) require immediate neurologist evaluation (MRI / vascular ultrasound) to rule out TIA or organic pathology before any neuro-acoustic tool.';
+        } else if (pregnancy) {
+          triageStatus = 'DEFER_UNTIL_2ND_TRIMESTER';
+          blocked = true;
+          statusBanner.className = 'rounded-xl p-4 border border-amberwarn/50 bg-amberwarn/10';
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amberwarn shrink-0';
+          statusTitle.className = 'font-mono text-xs sm:text-sm font-semibold tracking-wider text-amberwarn';
+          statusTitle.textContent = 'DEFER UNTIL 2ND TRIMESTER';
+          statusDesc.textContent =
+            'Autonomic baseline reset guardrail: Night Protocol is deferred during the first trimester to allow early pregnancy adaptation without interfering with baseline hormonal or autonomic shifts. Cleared for 2nd/3rd trimester sleep & back relief.';
+        } else if (anatomical) {
+          triageStatus = 'SUPPORTIVE_ONLY_NON_CURATIVE';
+          statusBanner.className = 'rounded-xl p-4 border border-amberwarn/50 bg-amberwarn/10';
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-amberwarn shrink-0';
+          statusTitle.className = 'font-mono text-xs sm:text-sm font-semibold tracking-wider text-amberwarn';
+          statusTitle.textContent = 'SUPPORTIVE ONLY — NON-CURATIVE';
+          statusDesc.textContent =
+            'Audio cannot decompress physical vessels or replace surgery (e.g., stenting/embolization). Cleared strictly as a supportive adjunct to reduce secondary protective muscle guarding and improve sleep resilience alongside physician care.';
+        } else {
+          triageStatus = 'CLEARED_FOR_NIGHT_PROTOCOL';
+          statusBanner.className = 'rounded-xl p-4 border border-emeraldok/45 bg-emeraldok/10';
+          statusDot.className = 'w-2.5 h-2.5 rounded-full bg-emeraldok shrink-0';
+          statusTitle.className = 'font-mono text-xs sm:text-sm font-semibold tracking-wider text-emeraldok';
+          statusTitle.textContent = 'CLEARED FOR NIGHT PROTOCOL';
+          statusDesc.textContent =
+            'No acute red flags detected. Cleared for autonomous nocturnal ANS down-regulation and longitudinal Point A -> Point B recovery tracking.';
+        }
+
+        // Pharmacological Confounder Badge
+        if (pharma && !blocked) {
+          pharmaBadge.classList.remove('hidden');
+        } else {
+          pharmaBadge.classList.add('hidden');
+        }
+
+        // Acoustic Profile Recommendation
+        const needsRain =
+          sensory !== 'Standard' || selectedFocus === 'Migraine / Headache';
+        const acousticProfile = blocked
+          ? 'HOLD — Pending Clearance'
+          : needsRain
+          ? 'v3.2 Minimal-Volume Rain'
+          : 'v3.1 Low-Frequency Brown Noise';
+
+        const volumeRule = blocked
+          ? 'Protocol paused until medical clearance'
+          : 'Threshold minimum — audible, never intrusive';
+
+        const cadence = blocked
+          ? 'Paused — re-evaluate post medical clearance'
+          : 'Day 3–4 autonomic check-in -> Weekly Point B longitudinal log';
+
+        recAcoustic.textContent = acousticProfile;
+        recVolumeRule.textContent = volumeRule;
+        recCadence.textContent = cadence;
+
+        // Live Structured JSON Payload for xAI API
+        const payloadObj = {
+          protocol_version: '3.2-mvp',
+          intake_point_a: {
+            primary_focus: selectedFocus,
+            baseline_discomfort_score: painScore,
+            sensory_profile: sensory,
+          },
+          clinical_guardrails: {
+            acute_neurological_red_flag: acuteNeuro,
+            hard_anatomical_compression: anatomical,
+            first_trimester_pregnancy: pregnancy,
+            recent_preventive_pharmacotherapy: pharma,
+          },
+          triage_decision: {
+            status: triageStatus,
+            cohort_confounder_flag: pharma && !blocked,
+            recommended_acoustic_profile: acousticProfile,
+            volume_rule: volumeRule,
+            tracking_cadence: cadence,
+          },
+        };
+
+        jsonPayload.textContent = JSON.stringify(payloadObj, null, 2);
+      }
+
+      // Bind live input listeners
+      [painSlider, sensorySelect, chkAcuteNeuro, chkAnatomical, chkPregnancy, chkPharma].forEach(
+        (el) => el.addEventListener('input', updateTriage)
+      );
+      [chkAcuteNeuro, chkAnatomical, chkPregnancy, chkPharma].forEach((el) =>
+        el.addEventListener('change', updateTriage)
+      );
+
+      updateTriage();
+
+      /* ======================================================================
+         2. REAL-TIME WEB AUDIO API ACOUSTIC LAB & WAVEFORM VISUALIZER
+         ====================================================================== */
+      const soundBtns = document.querySelectorAll('.sound-btn');
+      const playStopBtn = document.getElementById('playStopBtn');
+      const playStopIcon = document.getElementById('playStopIcon');
+      const playStopText = document.getElementById('playStopText');
+      const volSlider = document.getElementById('volSlider');
+      const volReadout = document.getElementById('volReadout');
+      const zoneIndicator = document.getElementById('zoneIndicator');
+      const vagalToggle = document.getElementById('vagalToggle');
+      const audioDot = document.getElementById('audioDot');
+      const audioSpecLabel = document.getElementById('audioSpecLabel');
+      const waveCanvas = document.getElementById('waveCanvas');
+      const ctx = waveCanvas.getContext('2d');
+
+      let audioCtx = null;
+      let noiseSource = null;
+      let filterNode = null;
+      let masterGain = null;
+      let lfoOsc = null;
+      let lfoGain = null;
+      let analyser = null;
+      let isPlaying = false;
+      let activeSound = 'rain'; // 'rain' | 'brown' | 'ocean'
+      let rafId = null;
+
+      const soundMeta = {
+        rain: 'BPF 950Hz Organic Rain',
+        brown: 'LPF 240Hz Vagal Brown Noise',
+        ocean: 'LPF 420Hz Deep Delta Surf',
+      };
+
+      function resizeCanvas() {
+        const rect = waveCanvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        waveCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        waveCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!isPlaying) drawIdleWave();
+      }
+      window.addEventListener('resize', resizeCanvas);
+
+      function buildNoiseBuffer(context, type) {
+        const sr = context.sampleRate;
+        const len = sr * 6; // 6-second seamless buffer
+        const buffer = context.createBuffer(2, len, sr);
+
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buffer.getChannelData(ch);
+          if (type === 'brown') {
+            let lastOut = 0;
+            for (let i = 0; i < len; i++) {
+              const white = Math.random() * 2 - 1;
+              data[i] = (lastOut + 0.02 * white) / 1.02;
+              lastOut = data[i];
+              data[i] *= 3.1;
+            }
+          } else if (type === 'rain') {
+            // Soft pink noise with subtle organic raindrop micro-envelope
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < len; i++) {
+              const white = Math.random() * 2 - 1;
+              b0 = 0.99886 * b0 + white * 0.0555179;
+              b1 = 0.99332 * b1 + white * 0.0750759;
+              b2 = 0.96900 * b2 + white * 0.1538520;
+              b3 = 0.86650 * b3 + white * 0.3104856;
+              b4 = 0.55000 * b4 + white * 0.5329522;
+              b5 = -0.7616 * b5 - white * 0.0168980;
+              const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.075;
+              b6 = white * 0.115926;
+              data[i] = pink;
+            }
+          } else {
+            // Ocean surf: warm brown/pink hybrid with slow wave swell
+            let lastOut = 0;
+            for (let i = 0; i < len; i++) {
+              const white = Math.random() * 2 - 1;
+              lastOut = (lastOut + 0.03 * white) / 1.03;
+              const surfSwell = 0.65 + 0.35 * Math.sin((i / sr) * Math.PI * 0.33 + ch * 0.6);
+              data[i] = lastOut * 2.6 * surfSwell;
+            }
+          }
+        }
+        return buffer;
+      }
+
+      function computeTargetGain() {
+        return (parseInt(volSlider.value, 10) / 100) * 0.6;
+      }
+
+      function applyVagalModulation() {
+        if (!lfoGain || !audioCtx) return;
+        const depth = vagalToggle.checked ? computeTargetGain() * 0.22 : 0;
+        lfoGain.gain.setTargetAtTime(depth, audioCtx.currentTime, 0.15);
+      }
+
+      function stopAudioNodes() {
+        if (noiseSource) {
+          try { noiseSource.stop(); noiseSource.disconnect(); } catch (_) {}
+          noiseSource = null;
+        }
+        if (lfoOsc) {
+          try { lfoOsc.stop(); lfoOsc.disconnect(); } catch (_) {}
+          lfoOsc = null;
+        }
+      }
+
+      function startAudio() {
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioCtx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          stopAudioNodes();
+
+          noiseSource = audioCtx.createBufferSource();
+          noiseSource.buffer = buildNoiseBuffer(audioCtx, activeSound);
+          noiseSource.loop = true;
+
+          filterNode = audioCtx.createBiquadFilter();
+          if (activeSound === 'rain') {
+            filterNode.type = 'bandpass';
+            filterNode.frequency.value = 950;
+            filterNode.Q.value = 0.45;
+          } else if (activeSound === 'brown') {
+            filterNode.type = 'lowpass';
+            filterNode.frequency.value = 240;
+            filterNode.Q.value = 0.7;
+          } else {
+            filterNode.type = 'lowpass';
+            filterNode.frequency.value = 420;
+            filterNode.Q.value = 0.6;
+          }
+
+          masterGain = audioCtx.createGain();
+          const baseVol = Math.max(0.0001, computeTargetGain());
+          masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(baseVol, audioCtx.currentTime + 0.3);
+
+          // 0.1 Hz Vagal Pacing LFO (6 breaths/min)
+          lfoOsc = audioCtx.createOscillator();
+          lfoOsc.type = 'sine';
+          lfoOsc.frequency.value = 0.1;
+
+          lfoGain = audioCtx.createGain();
+          lfoGain.gain.value = vagalToggle.checked ? baseVol * 0.22 : 0;
+
+          lfoOsc.connect(lfoGain);
+          lfoGain.connect(masterGain.gain);
+
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 256;
+
+          noiseSource.connect(filterNode);
+          filterNode.connect(masterGain);
+          masterGain.connect(analyser);
+          analyser.connect(audioCtx.destination);
+
+          noiseSource.start();
+          lfoOsc.start();
+
+          isPlaying = true;
+          updateAudioUI();
+          renderLiveWave();
+        } catch (err) {
+          console.error('Web Audio error:', err);
+        }
+      }
+
+      function stopAudio() {
+        if (masterGain && audioCtx) {
+          try {
+            masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.06);
+          } catch (_) {}
+        }
+        setTimeout(stopAudioNodes, 150);
+        isPlaying = false;
+        if (rafId) cancelAnimationFrame(rafId);
+        updateAudioUI();
+        drawIdleWave();
+      }
+
+      function updateAudioUI() {
+        if (isPlaying) {
+          playStopIcon.innerHTML = '&#9632;';
+          playStopText.textContent = 'Stop Soundscape';
+          audioDot.className = 'w-2.5 h-2.5 rounded-full bg-emeraldok pulse-cyan';
+          audioSpecLabel.textContent = `LIVE • ${soundMeta[activeSound]}${vagalToggle.checked ? ' • 0.1Hz Vagal' : ''}`;
+        } else {
+          playStopIcon.innerHTML = '&#9654;';
+          playStopText.textContent = 'Play Soundscape';
+          audioDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+          audioSpecLabel.textContent = `IDLE • ${soundMeta[activeSound]}`;
+        }
+      }
+
+      function updateVolumeUI() {
+        const v = parseInt(volSlider.value, 10);
+        volReadout.textContent = `${v}%`;
+        if (v >= 15 && v <= 30) {
+          zoneIndicator.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-emeraldok/15 text-emeraldok border border-emeraldok/30';
+          zoneIndicator.textContent = 'Optimal Threshold Zone (15–30%)';
+        } else if (v < 15) {
+          zoneIndicator.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-white/10';
+          zoneIndicator.textContent = 'Below Threshold (<15%)';
+        } else {
+          zoneIndicator.className = 'font-mono text-[11px] px-2 py-0.5 rounded bg-amberwarn/15 text-amberwarn border border-amberwarn/30';
+          zoneIndicator.textContent = 'Above Threshold (>30%)';
+        }
+
+        if (masterGain && audioCtx && isPlaying) {
+          masterGain.gain.setTargetAtTime(Math.max(0.0001, computeTargetGain()), audioCtx.currentTime, 0.05);
+          applyVagalModulation();
+        }
+      }
+
+      soundBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSound = btn.dataset.sound;
+          soundBtns.forEach((b) => {
+            const active = b.dataset.sound === activeSound;
+            b.className = active
+              ? 'sound-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-cyanaccent bg-cyanaccent/15 text-cyanaccent transition-all'
+              : 'sound-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-white/10 bg-obsidian text-slate-300 hover:border-white/25 transition-all';
+          });
+          updateAudioUI();
+          if (isPlaying) startAudio();
+        });
+      });
+
+      playStopBtn.addEventListener('click', () => {
+        if (isPlaying) stopAudio();
+        else startAudio();
+      });
+
+      volSlider.addEventListener('input', updateVolumeUI);
+      vagalToggle.addEventListener('change', () => {
+        applyVagalModulation();
+        updateAudioUI();
+      });
+
+      function drawIdleWave() {
+        const w = waveCanvas.clientWidth;
+        const h = waveCanvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 4) {
+          const y = h / 2 + Math.sin(x * 0.022) * 8 * Math.sin((x / w) * Math.PI);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+
+      function renderLiveWave() {
+        if (!isPlaying || !analyser) return;
+        const bufLen = analyser.frequencyBinCount;
+        const dataArray = new Uint8Array(bufLen);
+        analyser.getByteTimeDomainData(dataArray);
+
+        const w = waveCanvas.clientWidth;
+        const h = waveCanvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#818cf8');
+        grad.addColorStop(0.5, '#22d3ee');
+        grad.addColorStop(1, '#10b981');
+
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = grad;
+        ctx.beginPath();
+
+        const slice = w / bufLen;
+        let x = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const v = dataArray[i] / 128.0;
+          const y = (v * h) / 2;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          x += slice;
+        }
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        rafId = requestAnimationFrame(renderLiveWave);
+      }
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        updateVolumeUI();
+        updateAudioUI();
+      });
+    })();
+  </script>
+</body>
+</html>
